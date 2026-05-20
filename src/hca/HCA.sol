@@ -67,10 +67,14 @@ contract HCA is Nexus {
     ////////////////////////////////////////////////////////////////////////
 
     /// @notice Initializes the smart account with the specified initialization data.
+    /// @dev Initialization is allowed during NexusProxy construction or by the VerifiableFactory
+    ///      while it is initializing a newly deployed proxy.
     /// @param initData The initialization data for the default validator
     function initializeAccount(bytes calldata initData) external payable virtual override {
-        // Nexus Proxy tstores this value to in its constructor.
-        Initializable.requireInitializable();
+        if (msg.sender != address(_HCA_FACTORY.VERIFIABLE_FACTORY())) {
+            // Nexus Proxy tstores this value to in its constructor.
+            Initializable.requireInitializable();
+        }
         IValidator(_DEFAULT_VALIDATOR).onInstall(initData);
         IValidator(_DEFAULT_EXECUTOR).onInstall("");
     }
@@ -96,21 +100,13 @@ contract HCA is Nexus {
     // Internal Functions
     ////////////////////////////////////////////////////////////////////////
 
-    /// @notice Guards UUPS upgrades so only the factory's current implementation is accepted.
+    /// @notice Guards UUPS upgrades so only factory-approved implementations are accepted.
     /// @dev Only callable via the entry point or the account itself (e.g. through a UserOp,
-    /// Intent). Ensures the account can only be upgraded to the latest implementation registered on
-    /// the HCA factory, preventing upgrades to arbitrary or malicious contracts.
+    /// Intent). Ensures the account can only be upgraded to implementations approved by the HCA
+    /// factory, preventing upgrades to arbitrary or malicious contracts.
     /// @param newImplementation The proposed new implementation address.
-    function _authorizeUpgrade(address newImplementation)
-        internal
-        virtual
-        override
-        onlyEntryPointOrSelf
-    {
-        require(
-            newImplementation == _HCA_FACTORY.getImplementation(),
-            InvalidHCAUpgrade(newImplementation)
-        );
+    function _authorizeUpgrade(address newImplementation) internal virtual override onlyEntryPointOrSelf {
+        require(_HCA_FACTORY.isApprovedImplementation(newImplementation), InvalidHCAUpgrade(newImplementation));
         super._authorizeUpgrade(newImplementation);
     }
 
