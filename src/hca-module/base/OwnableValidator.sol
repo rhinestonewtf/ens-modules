@@ -443,6 +443,7 @@ contract OwnableValidator is ERC7579ValidatorBase {
         address[] calldata ownersToRemove
     )
         public
+        virtual
     {
         _updateConfig(newThreshold, ownersToAdd, ownersToRemove);
     }
@@ -458,7 +459,11 @@ contract OwnableValidator is ERC7579ValidatorBase {
      *             because EnumerableSet doesn't support element modification
      * @custom:security Validates that new expiration is either permanent or in the future
      */
-    function updateOwnerExpiration(address owner, uint48 newExpiration) public moduleIsInitialized {
+    function updateOwnerExpiration(address owner, uint48 newExpiration)
+        public
+        virtual
+        moduleIsInitialized
+    {
         address account = msg.sender;
         (bool found, bytes32 oldElement) = _findOwnerElement(account, owner);
 
@@ -490,6 +495,7 @@ contract OwnableValidator is ERC7579ValidatorBase {
      */
     function onInstall(bytes calldata data)
         external
+        virtual
         override
         moduleIsNotInitialized
         ensureValidConfig
@@ -517,7 +523,14 @@ contract OwnableValidator is ERC7579ValidatorBase {
      * @custom:security After uninstall, checkInvariants is called with (0,0) bounds to ensure
      *                  complete cleanup. The account will have 0 owners and 0 threshold.
      */
-    function onUninstall(bytes calldata) external override {
+    function onUninstall(bytes calldata) external virtual override {
+        _onUninstall();
+    }
+
+    /**
+     * @dev Removes all owner configuration for the calling account.
+     */
+    function _onUninstall() internal virtual {
         address account = msg.sender;
 
         // Extract all owner addresses from the packed storage elements

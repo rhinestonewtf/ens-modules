@@ -42,12 +42,12 @@ The account implementation. Extends Nexus with a locked-down security model:
 
 The constructor takes:
 
-| Parameter | Description |
-|---|---|
-| `hcaFactory_` | The factory managing this account's lifecycle |
-| `entryPoint_` | The ERC-4337 EntryPoint |
-| `defaultValidator_` | HCAModule address (immutable K1 validator) |
-| `intentExecutor_` | IntentExecutor address (immutable default executor) |
+| Parameter            | Description                                                                                     |
+| -------------------- | ----------------------------------------------------------------------------------------------- |
+| `hcaFactory_`        | The factory managing this account's lifecycle                                                   |
+| `entryPoint_`        | The ERC-4337 EntryPoint                                                                         |
+| `defaultValidator_`  | HCAModule address (immutable K1 validator)                                                      |
+| `intentExecutor_`    | IntentExecutor address (immutable default executor)                                             |
 | `validatorInitData_` | Template data passed to the validator at construction (blocks direct use of the implementation) |
 
 #### `HCAModule` (`src/hca-module/HCAModule.sol`)
@@ -57,6 +57,19 @@ The validator module. Extends `OwnableValidator` with HCA-specific constraints:
 - Implements `IHCAInitDataParser` so the factory can extract the primary owner from init data.
 - Enforces that the first owner must be permanent (`expiration == type(uint48).max`).
 - Multi-sig with configurable k-of-n threshold and time-based owner expiration.
+
+#### `HCARootSessionModule` (`src/hca-module/HCARootSessionModule.sol`)
+
+Alternative validator module for accounts that need a stable protocol-recognized root owner with
+separate executable session keys:
+
+- Stores a canonical root owner for each initialized account and exposes it through
+  `IHCAInitDataParser`.
+- Allows root-only bootstrap without a signature.
+- Requires a root-owner authorization for bootstrap configs or config updates that grant execution
+  authority to additional owners.
+- Requires non-root execution owners to expire.
+- Disables direct owner config mutation; config changes must go through root-owner authorization.
 
 #### `OwnableValidator` (`src/hca-module/base/OwnableValidator.sol`)
 
@@ -97,12 +110,12 @@ forge test
 
 ## Dependencies
 
-| Package | Source |
-|---|---|
-| `@rhinestone/nexus` | `rhinestonewtf/rhinestone-nexus` (branch: `feat/default-executor`) |
-| `@ensdomains/contracts-v2` | `zeroknots/ens-contracts-v2` |
-| `@rhinestone/modulekit` | `rhinestonewtf/modulekit` |
-| `@rhinestone/compact-utils` | local link |
+| Package                     | Source                                                             |
+| --------------------------- | ------------------------------------------------------------------ |
+| `@rhinestone/nexus`         | `rhinestonewtf/rhinestone-nexus` (branch: `feat/default-executor`) |
+| `@ensdomains/contracts-v2`  | `zeroknots/ens-contracts-v2`                                       |
+| `@rhinestone/modulekit`     | `rhinestonewtf/modulekit`                                          |
+| `@rhinestone/compact-utils` | local link                                                         |
 
 ## License
 
