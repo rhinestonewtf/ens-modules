@@ -107,7 +107,7 @@ contract HCA is Nexus {
         onlyEntryPointOrSelf
     {
         require(
-            newImplementation == _HCA_FACTORY.getImplementation(),
+            newImplementation == _HCA_FACTORY.implementation(),
             InvalidHCAUpgrade(newImplementation)
         );
         super._authorizeUpgrade(newImplementation);
