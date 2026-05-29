@@ -12,8 +12,8 @@ importers:
         specifier: github:bcnmy/composability#v1.0.0
         version: https://codeload.github.com/bcnmy/composability/tar.gz/9e090c24b195822f668f96cb4ff518a9b7ff712d
       '@ensdomains/contracts-v2':
-        specifier: github:zeroknots/ens-contracts-v2#42002d5a0c725a781833e020fd934f702636fb54
-        version: contracts-v2@https://codeload.github.com/zeroknots/ens-contracts-v2/tar.gz/42002d5a0c725a781833e020fd934f702636fb54
+        specifier: github:ensdomains/contracts-v2#f8cbc238daf204676a39070071cc1a60b807abb6
+        version: contracts-v2@https://codeload.github.com/ensdomains/contracts-v2/tar.gz/f8cbc238daf204676a39070071cc1a60b807abb6
       '@erc7579/enumerablemap4337':
         specifier: github:erc7579/enumerablemap
         version: https://codeload.github.com/erc7579/enumerablemap/tar.gz/36291c5aeccb82d25d95e44bec617470e171a1a6
@@ -497,8 +497,8 @@ packages:
   abbrev@1.0.9:
     resolution: {integrity: sha512-LEyx4aLEC3x6T0UguF6YILf+ntvmOaWsVfENmIW0E9H09vKlLDGelMjjSm0jkDHALj8A8quZ/HapKNigzwge+Q==}
 
-  accountabstraction@https://codeload.github.com/eth-infinitism/account-abstraction/tar.gz/abff2aca61a8f0934e533d0d352978055fddbd96:
-    resolution: {tarball: https://codeload.github.com/eth-infinitism/account-abstraction/tar.gz/abff2aca61a8f0934e533d0d352978055fddbd96}
+  accountabstraction@https://codeload.github.com/eth-infinitism/account-abstraction/tar.gz/7174d6d845618dbd11cee68eefa715f5263690b6:
+    resolution: {tarball: https://codeload.github.com/eth-infinitism/account-abstraction/tar.gz/7174d6d845618dbd11cee68eefa715f5263690b6}
     version: 0.6.0
 
   accountabstraction@https://codeload.github.com/kopy-kat/account-abstraction/tar.gz/c5887153fbfe3ed09b2637cac39873f96d676f38:
@@ -798,8 +798,8 @@ packages:
   config-chain@1.1.13:
     resolution: {integrity: sha512-qj+f8APARXHrM0hraqXYb2/bOVSV4PvJQlNZ/DVj0QrmNM2q2euizkeuVckQ57J+W0mRH6Hvi+k50M4Jul2VRQ==}
 
-  contracts-v2@https://codeload.github.com/zeroknots/ens-contracts-v2/tar.gz/42002d5a0c725a781833e020fd934f702636fb54:
-    resolution: {tarball: https://codeload.github.com/zeroknots/ens-contracts-v2/tar.gz/42002d5a0c725a781833e020fd934f702636fb54}
+  contracts-v2@https://codeload.github.com/ensdomains/contracts-v2/tar.gz/f8cbc238daf204676a39070071cc1a60b807abb6:
+    resolution: {tarball: https://codeload.github.com/ensdomains/contracts-v2/tar.gz/f8cbc238daf204676a39070071cc1a60b807abb6}
     version: 0.0.0
     engines: {bun: ^1.2.15, node: ^24.1.0}
 
@@ -1064,9 +1064,9 @@ packages:
     resolution: {tarball: https://codeload.github.com/foundry-rs/forge-std/tar.gz/8a225d81aa8e2e013580564588c79abb65eacc9e}
     version: 1.9.3
 
-  forge-std@https://codeload.github.com/foundry-rs/forge-std/tar.gz/f5495c9b993bfc6e79dd52adfdcb7dac0a1da918:
-    resolution: {tarball: https://codeload.github.com/foundry-rs/forge-std/tar.gz/f5495c9b993bfc6e79dd52adfdcb7dac0a1da918}
-    version: 1.15.0
+  forge-std@https://codeload.github.com/foundry-rs/forge-std/tar.gz/b3bc8b154382a75d0b0ef22d7fd4a0a5f0feee0e:
+    resolution: {tarball: https://codeload.github.com/foundry-rs/forge-std/tar.gz/b3bc8b154382a75d0b0ef22d7fd4a0a5f0feee0e}
+    version: 1.16.1
 
   form-data-encoder@2.1.4:
     resolution: {integrity: sha512-yDYSgNMraqvnxiEXO4hi88+YZxaHC6QKzb5N84iRCTDeRO7ZALpir/lVmf/uXUhnwUr2O4HU8s/n6x+yNjQkHw==}
@@ -1893,8 +1893,8 @@ packages:
     resolution: {integrity: sha512-qMCMfhY040cVHT43K9BFygqYbUPFZKHOg7K73mtTWJRb8pyP3fzf4Ixd5SzdEJQ6MRUg/WBnOLxghZtKKurENQ==}
     engines: {node: '>=10'}
 
-  solady@https://codeload.github.com/vectorized/solady/tar.gz/90db92ce173856605d24a554969f2c67cadbc7e9:
-    resolution: {tarball: https://codeload.github.com/vectorized/solady/tar.gz/90db92ce173856605d24a554969f2c67cadbc7e9}
+  solady@https://codeload.github.com/vectorized/solady/tar.gz/166f85b9576f311446b0f9b3082565bbe0c17af5:
+    resolution: {tarball: https://codeload.github.com/vectorized/solady/tar.gz/166f85b9576f311446b0f9b3082565bbe0c17af5}
     version: 0.1.26
 
   solarray@https://codeload.github.com/sablier-labs/solarray/tar.gz/6bf10cb34cdace52a3ba5fe437e78cc82df92684:
@@ -2125,6 +2125,7 @@ packages:
 
   uuid@8.3.2:
     resolution: {integrity: sha512-+NYs2QeMWy+GWFOEm9xnn6HCDp0l7QBD7ml8zLUmJ+93Q5NF0NocErnwkTkXVFNiX3/fpC6afS8Dhb/gz7R7eg==}
+    deprecated: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
     hasBin: true
 
   web3-utils@1.10.4:
@@ -2664,18 +2665,18 @@ snapshots:
 
   '@rhinestone/checknsignatures@https://codeload.github.com/rhinestonewtf/checknsignatures/tar.gz/f8389c186fb58480a9a42d598adebaa1a557762d':
     dependencies:
-      forge-std: https://codeload.github.com/foundry-rs/forge-std/tar.gz/f5495c9b993bfc6e79dd52adfdcb7dac0a1da918
-      solady: https://codeload.github.com/vectorized/solady/tar.gz/90db92ce173856605d24a554969f2c67cadbc7e9
+      forge-std: https://codeload.github.com/foundry-rs/forge-std/tar.gz/b3bc8b154382a75d0b0ef22d7fd4a0a5f0feee0e
+      solady: https://codeload.github.com/vectorized/solady/tar.gz/166f85b9576f311446b0f9b3082565bbe0c17af5
 
   '@rhinestone/erc4337-validation@0.0.5(ethers@5.8.0)(hardhat@2.22.6(typescript@5.9.3))(lodash@4.17.23)(typechain@5.2.0(typescript@5.9.3))':
     dependencies:
       '@openzeppelin/contracts': 5.0.1
       account-abstraction: accountabstraction@https://codeload.github.com/kopy-kat/account-abstraction/tar.gz/c5887153fbfe3ed09b2637cac39873f96d676f38(ethers@5.8.0)(hardhat@2.22.6(typescript@5.9.3))(lodash@4.17.23)(typechain@5.2.0(typescript@5.9.3))
-      account-abstraction-v0.6: accountabstraction@https://codeload.github.com/eth-infinitism/account-abstraction/tar.gz/abff2aca61a8f0934e533d0d352978055fddbd96(ethers@5.8.0)(hardhat@2.22.6(typescript@5.9.3))(lodash@4.17.23)(typechain@5.2.0(typescript@5.9.3))
+      account-abstraction-v0.6: accountabstraction@https://codeload.github.com/eth-infinitism/account-abstraction/tar.gz/7174d6d845618dbd11cee68eefa715f5263690b6(ethers@5.8.0)(hardhat@2.22.6(typescript@5.9.3))(lodash@4.17.23)(typechain@5.2.0(typescript@5.9.3))
       ds-test: https://codeload.github.com/dapphub/ds-test/tar.gz/e282159d5170298eb2455a6c05280ab5a73a4ef0
       forge-std: https://codeload.github.com/foundry-rs/forge-std/tar.gz/8a225d81aa8e2e013580564588c79abb65eacc9e
       prettier: 2.8.8
-      solady: https://codeload.github.com/vectorized/solady/tar.gz/90db92ce173856605d24a554969f2c67cadbc7e9
+      solady: https://codeload.github.com/vectorized/solady/tar.gz/166f85b9576f311446b0f9b3082565bbe0c17af5
     transitivePeerDependencies:
       - bufferutil
       - encoding
@@ -2689,14 +2690,14 @@ snapshots:
   '@rhinestone/modulekit@https://codeload.github.com/rhinestonewtf/modulekit/tar.gz/09886d6529bec35651007545914635a48fddffcb(ethers@5.8.0)(hardhat@2.22.6(typescript@5.9.3))(lodash@4.17.23)(typechain@5.2.0(typescript@5.9.3))(typescript@5.9.3)':
     dependencies:
       '@ERC4337/account-abstraction': accountabstraction@https://codeload.github.com/kopy-kat/account-abstraction/tar.gz/c5887153fbfe3ed09b2637cac39873f96d676f38(ethers@5.8.0)(hardhat@2.22.6(typescript@5.9.3))(lodash@4.17.23)(typechain@5.2.0(typescript@5.9.3))
-      '@ERC4337/account-abstraction-v0.6': accountabstraction@https://codeload.github.com/eth-infinitism/account-abstraction/tar.gz/abff2aca61a8f0934e533d0d352978055fddbd96(ethers@5.8.0)(hardhat@2.22.6(typescript@5.9.3))(lodash@4.17.23)(typechain@5.2.0(typescript@5.9.3))
+      '@ERC4337/account-abstraction-v0.6': accountabstraction@https://codeload.github.com/eth-infinitism/account-abstraction/tar.gz/7174d6d845618dbd11cee68eefa715f5263690b6(ethers@5.8.0)(hardhat@2.22.6(typescript@5.9.3))(lodash@4.17.23)(typechain@5.2.0(typescript@5.9.3))
       '@prb/math': 4.1.0
       '@rhinestone/erc4337-validation': 0.0.5(ethers@5.8.0)(hardhat@2.22.6(typescript@5.9.3))(lodash@4.17.23)(typechain@5.2.0(typescript@5.9.3))
       '@rhinestone/sentinellist': https://codeload.github.com/rhinestonewtf/sentinellist/tar.gz/4b03ebb52517035bd7bd6af4486f6428228cd763
       ds-test: https://codeload.github.com/dapphub/ds-test/tar.gz/e282159d5170298eb2455a6c05280ab5a73a4ef0
       excessively-safe-call: '@nomad-xyz/excessively-safe-call@https://codeload.github.com/nomad-xyz/ExcessivelySafeCall/tar.gz/81cd99ce3e69117d665d7601c330ea03b97acce0'
-      forge-std: https://codeload.github.com/foundry-rs/forge-std/tar.gz/f5495c9b993bfc6e79dd52adfdcb7dac0a1da918
-      solady: https://codeload.github.com/vectorized/solady/tar.gz/90db92ce173856605d24a554969f2c67cadbc7e9
+      forge-std: https://codeload.github.com/foundry-rs/forge-std/tar.gz/b3bc8b154382a75d0b0ef22d7fd4a0a5f0feee0e
+      solady: https://codeload.github.com/vectorized/solady/tar.gz/166f85b9576f311446b0f9b3082565bbe0c17af5
       solarray: https://codeload.github.com/sablier-labs/solarray/tar.gz/6bf10cb34cdace52a3ba5fe437e78cc82df92684
       solhint: 5.2.0(typescript@5.9.3)
     transitivePeerDependencies:
@@ -2712,7 +2713,7 @@ snapshots:
 
   '@rhinestone/sentinellist@https://codeload.github.com/rhinestonewtf/sentinellist/tar.gz/4b03ebb52517035bd7bd6af4486f6428228cd763':
     dependencies:
-      forge-std: https://codeload.github.com/foundry-rs/forge-std/tar.gz/f5495c9b993bfc6e79dd52adfdcb7dac0a1da918
+      forge-std: https://codeload.github.com/foundry-rs/forge-std/tar.gz/b3bc8b154382a75d0b0ef22d7fd4a0a5f0feee0e
 
   '@scure/base@1.1.9': {}
 
@@ -2865,7 +2866,7 @@ snapshots:
 
   abbrev@1.0.9: {}
 
-  accountabstraction@https://codeload.github.com/eth-infinitism/account-abstraction/tar.gz/abff2aca61a8f0934e533d0d352978055fddbd96(ethers@5.8.0)(hardhat@2.22.6(typescript@5.9.3))(lodash@4.17.23)(typechain@5.2.0(typescript@5.9.3)):
+  accountabstraction@https://codeload.github.com/eth-infinitism/account-abstraction/tar.gz/7174d6d845618dbd11cee68eefa715f5263690b6(ethers@5.8.0)(hardhat@2.22.6(typescript@5.9.3))(lodash@4.17.23)(typechain@5.2.0(typescript@5.9.3)):
     dependencies:
       '@gnosis.pm/safe-contracts': 1.3.0(ethers@5.8.0)
       '@nomiclabs/hardhat-etherscan': 2.1.8(hardhat@2.22.6(typescript@5.9.3))
@@ -3232,7 +3233,7 @@ snapshots:
       ini: 1.3.8
       proto-list: 1.2.4
 
-  contracts-v2@https://codeload.github.com/zeroknots/ens-contracts-v2/tar.gz/42002d5a0c725a781833e020fd934f702636fb54: {}
+  contracts-v2@https://codeload.github.com/ensdomains/contracts-v2/tar.gz/f8cbc238daf204676a39070071cc1a60b807abb6: {}
 
   cookie@0.4.2: {}
 
@@ -3554,7 +3555,7 @@ snapshots:
 
   forge-std@https://codeload.github.com/foundry-rs/forge-std/tar.gz/8a225d81aa8e2e013580564588c79abb65eacc9e: {}
 
-  forge-std@https://codeload.github.com/foundry-rs/forge-std/tar.gz/f5495c9b993bfc6e79dd52adfdcb7dac0a1da918: {}
+  forge-std@https://codeload.github.com/foundry-rs/forge-std/tar.gz/b3bc8b154382a75d0b0ef22d7fd4a0a5f0feee0e: {}
 
   form-data-encoder@2.1.4: {}
 
@@ -4472,7 +4473,7 @@ snapshots:
       astral-regex: 2.0.0
       is-fullwidth-code-point: 3.0.0
 
-  solady@https://codeload.github.com/vectorized/solady/tar.gz/90db92ce173856605d24a554969f2c67cadbc7e9: {}
+  solady@https://codeload.github.com/vectorized/solady/tar.gz/166f85b9576f311446b0f9b3082565bbe0c17af5: {}
 
   solarray@https://codeload.github.com/sablier-labs/solarray/tar.gz/6bf10cb34cdace52a3ba5fe437e78cc82df92684: {}
 

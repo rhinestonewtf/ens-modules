@@ -37,7 +37,7 @@
     "tstorish": "github:ProjectOpenSea/tstorish",
     "FreshCryptoLib": "github:rdubois-crypto/FreshCryptoLib",
     "@openzeppelin/contracts": "^5.3.0",
-    "@ensdomains/contracts-v2": "github:zeroknots/ens-contracts-v2#42002d5a0c725a781833e020fd934f702636fb54",
+    "@ensdomains/contracts-v2": "github:ensdomains/contracts-v2#f8cbc238daf204676a39070071cc1a60b807abb6",
     "@rhinestone/nexus": "link:../nexus-rhinestone",
     "@biconomy/composability": "github:bcnmy/composability#v1.0.0",
     "@openzeppelin/contracts-upgradeable": "^5.3.0"
