@@ -155,6 +155,13 @@ contract MockENSTest is Test {
     }
 
     function testRegisterDifferentNames() public {
+        // Anchor warps to a cached start time rather than re-reading `block.timestamp` after each
+        // warp. Under the via-IR optimizer `block.timestamp` is treated as invariant within a call
+        // (true on-chain — it cannot change mid-transaction) and gets common-subexpression
+        // eliminated across `vm.warp` cheatcodes, so a second `vm.warp(block.timestamp + delta)`
+        // would reuse the stale pre-warp value and leave the new commitment "too new".
+        uint256 start = block.timestamp;
+
         // Register first name
         IETHRegistrarController.Registration memory registration1 =
             _createRegistration("first", alice, 365 days, keccak256("secret1"));
@@ -164,7 +171,7 @@ contract MockENSTest is Test {
         ens.commit(commitment1);
 
         // Wait for commitment to be valid
-        vm.warp(block.timestamp + 2 minutes);
+        vm.warp(start + 2 minutes);
 
         vm.prank(alice);
         ens.register{ value: 100 wei }(registration1);
@@ -177,8 +184,8 @@ contract MockENSTest is Test {
         vm.prank(bob);
         ens.commit(commitment2);
 
-        // Wait for commitment to be valid
-        vm.warp(block.timestamp + 2 minutes);
+        // commitment2 is created at `start + 2 minutes`; warp well past its MIN_COMMITMENT_AGE.
+        vm.warp(start + 4 minutes);
 
         vm.prank(bob);
         ens.register{ value: 100 wei }(registration2);

@@ -5,7 +5,7 @@ import { IValidator } from "nexus/interfaces/modules/IValidator.sol";
 import { Initializable } from "nexus/lib/Initializable.sol";
 import { Nexus } from "nexus/Nexus.sol";
 
-import { IHCAFactory } from "@ensdomains/contracts-v2/src/hca/interfaces/IHCAFactory.sol";
+import { IHCAFactory } from "./interfaces/IHCAFactory.sol";
 import { IHCARevertNFTSelectors } from "./interfaces/IHCARevertNFTSelectors.sol";
 
 /// @title HCA - Hidden Contract Account

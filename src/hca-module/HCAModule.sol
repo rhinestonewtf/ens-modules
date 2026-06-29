@@ -1,9 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 pragma solidity ^0.8.25;
 
-import {
-    IHCAInitDataParser
-} from "@ensdomains/contracts-v2/src/hca/interfaces/IHCAInitDataParser.sol";
+import { IHCAInitDataParser } from "../hca/interfaces/IHCAInitDataParser.sol";
 import { OwnableValidator } from "./base/OwnableValidator.sol";
 
 contract HCAModule is IHCAInitDataParser, OwnableValidator {

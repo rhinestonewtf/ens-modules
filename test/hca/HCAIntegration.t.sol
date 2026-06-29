@@ -8,11 +8,11 @@ import { HCAModule } from "src/hca-module/HCAModule.sol";
 import { OwnableValidator } from "src/hca-module/base/OwnableValidator.sol";
 import { MockERC20 } from "../../src/mocks/MockERC20.sol";
 
-import { HCAFactory } from "@ensdomains/contracts-v2/src/hca/HCAFactory.sol";
-import { IHCAFactory } from "@ensdomains/contracts-v2/src/hca/interfaces/IHCAFactory.sol";
-import {
-    IHCAInitDataParser
-} from "@ensdomains/contracts-v2/src/hca/interfaces/IHCAInitDataParser.sol";
+// The HCA factory is owned by ens-contracts-v2, not this repo, so the integration test drives the
+// account through a local test double that reproduces the factory's CREATE3 deployment flow.
+import { MockHCAFactory } from "./mocks/MockHCAFactory.sol";
+import { IHCAFactory } from "src/hca/interfaces/IHCAFactory.sol";
+import { IHCAInitDataParser } from "src/hca/interfaces/IHCAInitDataParser.sol";
 
 import { ExecutionMode, ModeLib } from "nexus/lib/ModeLib.sol";
 import { ExecLib } from "nexus/lib/ExecLib.sol";
@@ -62,7 +62,7 @@ contract MockExecutor {
 
 contract HCAIntegrationTest is Test, IERC721Receiver, IERC1155Receiver {
     HCAModule internal hcaModule;
-    HCAFactory internal factory;
+    MockHCAFactory internal factory;
     HCA internal hcaImpl;
     address payable internal hcaAccount;
 
@@ -91,7 +91,7 @@ contract HCAIntegrationTest is Test, IERC721Receiver, IERC1155Receiver {
         executor = new MockExecutor();
 
         // 2. Deploy factory with zero implementation initially
-        factory = new HCAFactory(address(0), IHCAInitDataParser(address(hcaModule)), factoryOwner);
+        factory = new MockHCAFactory(address(0), IHCAInitDataParser(address(hcaModule)), factoryOwner);
 
         // 3. Build template init data (blocks implementation from being used directly)
         OwnableValidator.Owner[] memory templateOwners = new OwnableValidator.Owner[](1);

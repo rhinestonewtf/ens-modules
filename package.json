@@ -29,7 +29,6 @@
     "@excessivelySafeCall": "github:rhinestonewtf/ExcessivelySafeCall",
     "@rhinestone/modulekit": "github:rhinestonewtf/modulekit",
     "webauthn-sol": "github:rhinestonewtf/webauthn-sol",
-    "@rhinestone/compact-utils": "link:../compact-utils",
     "@uniswap/permit2": "github:Uniswap/permit2",
     "@uniswap/the-compact": "github:Uniswap/the-compact",
     "@rhinestone/checknsignatures": "github:rhinestonewtf/checknsignatures",
@@ -37,8 +36,7 @@
     "tstorish": "github:ProjectOpenSea/tstorish",
     "FreshCryptoLib": "github:rdubois-crypto/FreshCryptoLib",
     "@openzeppelin/contracts": "^5.3.0",
-    "@ensdomains/contracts-v2": "github:zeroknots/ens-contracts-v2#42002d5a0c725a781833e020fd934f702636fb54",
-    "@rhinestone/nexus": "link:../nexus-rhinestone",
+    "@rhinestone/nexus": "github:rhinestonewtf/rhinestone-nexus#1ea0488fc23e168f6c577624c066c49a36a2b34f",
     "@biconomy/composability": "github:bcnmy/composability#v1.0.0",
     "@openzeppelin/contracts-upgradeable": "^5.3.0"
   },
