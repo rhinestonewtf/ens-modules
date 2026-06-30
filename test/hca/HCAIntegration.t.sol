@@ -683,6 +683,43 @@ contract HCAIntegrationTest is Test, IERC721Receiver, IERC1155Receiver {
         );
     }
 
+    // ──────────────────────────────────────────────────────────────────────
+    // HCA.isOwner (account-level, expiration-aware)
+    // ──────────────────────────────────────────────────────────────────────
+
+    function test_isOwner_returnsTrueForCurrentOwner() public view {
+        assertTrue(HCA(hcaAccount).isOwner(owner1));
+    }
+
+    function test_isOwner_returnsFalseForNonOwner() public view {
+        assertFalse(HCA(hcaAccount).isOwner(random));
+    }
+
+    function test_isOwner_expiredOwnerReturnsFalse() public {
+        vm.warp(1000);
+
+        // Add owner2 with a finite expiration, keep threshold 1
+        uint48 exp = uint48(block.timestamp + 100);
+        OwnableValidator.Owner[] memory toAdd = new OwnableValidator.Owner[](1);
+        toAdd[0] = OwnableValidator.Owner({ addr: owner2, expiration: exp });
+        address[] memory noRemove = new address[](0);
+        _execOnModule(
+            hcaAccount, abi.encodeCall(OwnableValidator.updateConfig, (1, toAdd, noRemove))
+        );
+
+        // Before expiry: valid
+        assertTrue(HCA(hcaAccount).isOwner(owner2));
+
+        // After expiry: HCA.isOwner is false, but raw set membership on the module is still true
+        vm.warp(block.timestamp + 101);
+        assertFalse(HCA(hcaAccount).isOwner(owner2));
+        assertTrue(hcaModule.isOwner(hcaAccount, owner2));
+        assertFalse(hcaModule.isValidOwner(hcaAccount, owner2));
+
+        // The permanent canonical owner remains valid past the other owner's expiry
+        assertTrue(HCA(hcaAccount).isOwner(owner1));
+    }
+
     function test_updateConfig_removeOwnerBelowThreshold_reverts() public {
         // Set up 2 owners, threshold 2
         OwnableValidator.Owner[] memory toAdd = new OwnableValidator.Owner[](1);

@@ -587,6 +587,18 @@ contract OwnableValidator is ERC7579ValidatorBase {
     }
 
     /**
+     * @notice Checks if an address is a valid (existing and non-expired) owner of an account
+     * @param account The account to check
+     * @param owner The address to check for ownership
+     * @return bool True if the address is an owner AND its expiration has not passed
+     * @dev Unlike isOwner (existence only), this enforces expiration via _isOwnerValid - the same
+     *      check used during signature validation. An expired owner returns false.
+     */
+    function isValidOwner(address account, address owner) public view returns (bool) {
+        return _isOwnerValid(account, owner);
+    }
+
+    /**
      * @notice Returns the total number of owners for an account
      * @param account The account to get owner count for
      * @return uint256 The number of owners (including expired owners)
